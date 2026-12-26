@@ -49,10 +49,11 @@ class InventoryPersistentRepositoryTest {
     @Test
     void addInventory() {
         when(inventoryJpaRepository.save(any(InventoryEntity.class))).thenReturn(mockInventoryEntity);
+        when(mockInventoryEntity.getId()).thenReturn(1L);
 
-//        Inventory inventory = inventoryPersistentAdapter.addInventory();
+        Inventory inventory = inventoryPersistentAdapter.addInventory(
+                Inventory.builder().itemName("우유").quantity(Inventory.Quantity.of(1)).build());
 
-
-//        Assertions.assertThat(inventory).isNotNull();
+        Assertions.assertThat(inventory.getInventoryId().getValue()).isEqualTo(1L);
     }
 }

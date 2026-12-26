@@ -1,5 +1,6 @@
 package me.mason.management.domain.model;
 
+import me.mason.management.domain.exception.ExpiredStockException;
 import lombok.*;
 import me.mason.management.domain.exception.InvalidQuantityException;
 import me.mason.management.domain.exception.NotEnoughStockException;
@@ -53,7 +54,7 @@ public class Inventory {
      */
     public void use(Quantity useQuantity) {
         if (isExpired()) {
-            throw new IllegalStateException("");
+            throw new ExpiredStockException();
         }
         if (this.quantity.isLessThan(useQuantity)) {
             throw new NotEnoughStockException(useQuantity.asLong());
@@ -104,10 +105,18 @@ public class Inventory {
             LocalDateTime purchaseDate,
             LocalDateTime expiryDate
     ) {
-        this.itemName = itemName;
-        this.brand = brand;
-        this.purchaseLocation = purchaseLocation;
-        this.locationId = locationId;
+        if (itemName != null) {
+            this.itemName = itemName;
+        }
+        if (brand != null) {
+            this.brand = brand;
+        }
+        if (purchaseLocation != null) {
+            this.purchaseLocation = purchaseLocation;
+        }
+        if (locationId != null) {
+            this.locationId = locationId;
+        }
         if (purchaseDate != null) {
             this.lastPurchase = purchaseDate;
         }

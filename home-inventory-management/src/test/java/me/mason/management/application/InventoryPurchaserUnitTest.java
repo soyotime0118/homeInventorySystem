@@ -1,5 +1,7 @@
 package me.mason.management.application;
 
+import me.mason.management.application.ports.out.LocationOutput;
+import org.mockito.Mockito;
 import me.mason.fake.FakeInventoryRepository;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.InventoryFactory;
@@ -22,13 +24,16 @@ class InventoryPurchaserUnitTest {
 
     PurchaseInventoryInput purchaseInventoryInput;
 
+    LocationOutput locationOutput = Mockito.mock(LocationOutput.class);
+
 
     @DisplayName("재고구입시 구입한 재고를 검색할 수 있다.")
     @Test
     void purchaseNewInventory() {
         FakeInventoryRepository fakeInventoryRepository = new FakeInventoryRepository();
-        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository);
+        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository, locationOutput);
 
+        Mockito.when(locationOutput.existsById(new LocationId(1L))).thenReturn(true);
         PurchaseNewInventoryCommand command = new PurchaseNewInventoryCommand("test", 1, 1);
         InventoryId inventoryId = purchaseInventoryInput.purchaseNewInventory(command).getInventoryId();
 
@@ -45,7 +50,7 @@ class InventoryPurchaserUnitTest {
         Map<InventoryId, Inventory> inventoryMap = new HashMap<>();
         inventoryMap.put(InventoryId.of(1L), InventoryFactory.withId(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null));
         FakeInventoryRepository fakeInventoryRepository = new FakeInventoryRepository(inventoryMap);
-        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository);
+        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository, locationOutput);
 
         purchaseInventoryInput.purchaseInventory(InventoryId.of(1L), Quantity.of(1));
 
@@ -64,7 +69,7 @@ class InventoryPurchaserUnitTest {
         Map<InventoryId, Inventory> inventoryMap = new HashMap<>();
         inventoryMap.put(InventoryId.of(1L), InventoryFactory.withId(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null));
         FakeInventoryRepository fakeInventoryRepository = new FakeInventoryRepository(inventoryMap);
-        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository);
+        purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository, locationOutput);
 
         Assertions.assertThatCode(() -> purchaseInventoryInput.purchaseInventory(InventoryId.of(1L), Quantity.ZERO))
                 .doesNotThrowAnyException();

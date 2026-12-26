@@ -5,15 +5,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
 
 @Schema(description = "신규재고구입 요청")
 @Getter
 @NoArgsConstructor
 public class PurchaseNewInventoryCommand {
     @Schema(description = "상품명", example = "드라이버")
+    @NotBlank(message = "상품명은 필수입니다")
     private String name;
     @Schema(description = "상품수량", example = "1")
-    @Min(value = 1, message = "상품수량은 0이상이어야 합니다")
+    @Min(value = 1, message = "상품수량은 1 이상이어야 합니다")
     private int quantity;
     @Schema(description = "상품장소Id", example = "창고")
     private int locationId;
