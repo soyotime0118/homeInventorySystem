@@ -14,7 +14,8 @@ public record InventoryResponse(
         String purchaseLocation,
         String lastPurchase,
         String lastUsedDate,
-        String expiryDate
+        String expiryDate,
+        long minQuantity
 ) {
     public static InventoryResponse from(Inventory inventory) {
         return new InventoryResponse(
@@ -26,7 +27,8 @@ public record InventoryResponse(
                 inventory.getPurchaseLocation(),
                 date(inventory.getLastPurchase()),
                 date(inventory.getLastUsedDate()),
-                date(inventory.getExpiryDate())
+                date(inventory.getExpiryDate()),
+                inventory.getMinQuantity()
         );
     }
 

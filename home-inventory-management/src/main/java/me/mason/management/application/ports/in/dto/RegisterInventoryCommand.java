@@ -12,12 +12,16 @@ public record RegisterInventoryCommand(
         int locationId,
         String brand,
         String purchaseLocation,
-        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate
+        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate,
+        @Schema(description = "최소 수량, 기본 1") Long minQuantity
 ) {
     @Builder
     public RegisterInventoryCommand {
         validateQuantity(quantity);
         validateItemName(itemName);
+        if (minQuantity != null) {
+            Quantity.of(minQuantity);
+        }
 
     }
 

@@ -1,5 +1,6 @@
 package me.mason.management.domain.service;
 
+import java.util.Comparator;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.application.ports.in.SearchInventoryInput;
@@ -58,6 +59,21 @@ public class InventoryQueryService implements SearchInventoryInput {
     @Override
     public List<Inventory> findAll() {
         return repository.findAll();
+    }
+
+    @Override
+    public List<Inventory> findLowStock() {
+        return repository.findAll().stream()
+                .filter(Inventory::isLowStock)
+                .toList();
+    }
+
+    @Override
+    public List<Inventory> findExpiring(int days) {
+        return repository.findAll().stream()
+                .filter(inventory -> inventory.getQuantity().value() > 0 && inventory.isExpiringSoon(days))
+                .sorted(Comparator.comparing(Inventory::getExpiryDate))
+                .toList();
     }
 
     @Override

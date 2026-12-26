@@ -63,6 +63,7 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
                 .purchaseLocation(command.getPurchaseLocation())
                 .lastPurchase(java.time.LocalDateTime.now())
                 .expiryDate(Inventory.newExpiryDate(command.getExpiryDate()))
+                .minQuantity(command.getMinQuantity())
                 .build();
         return inventoryPersistentRepository.addInventory(newInventory);
     }

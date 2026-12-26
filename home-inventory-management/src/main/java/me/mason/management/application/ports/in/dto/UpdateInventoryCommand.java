@@ -13,7 +13,8 @@ public record UpdateInventoryCommand(
         String brand,
         String purchaseLocation,
         @Schema(description = "구매일 (yyyy-MM-dd)") LocalDate purchaseDate,
-        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate
+        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate,
+        @Schema(description = "최소 수량") Long minQuantity
 ) {
     @Builder
     public UpdateInventoryCommand {

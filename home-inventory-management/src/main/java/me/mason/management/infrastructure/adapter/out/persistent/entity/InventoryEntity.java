@@ -37,4 +37,5 @@ public class InventoryEntity {
     private LocalDateTime lastUsedDate;
 
     private LocalDateTime expiryDate;
+    private long minQuantity;
 }

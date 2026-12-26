@@ -28,6 +28,10 @@ public class PurchaseNewInventoryCommand {
     @Schema(description = "유통기한 (yyyy-MM-dd)")
     private LocalDate expiryDate;
 
+    @Schema(description = "최소 수량, 기본 1")
+    @Min(value = 0, message = "최소 수량은 0 이상이어야 합니다")
+    private Long minQuantity;
+
     public PurchaseNewInventoryCommand(
             String name,
             int quantity,

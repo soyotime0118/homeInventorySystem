@@ -23,6 +23,8 @@ public class Inventory {
     private LocalDateTime lastPurchase;
     private LocalDateTime lastUsedDate;
     private LocalDateTime expiryDate;
+    /** 이 수량보다 적으면 부족. 0 이면 부족 목록에 나오지 않는다. */
+    private long minQuantity = 1;
 
     @Builder(toBuilder = true)
     private Inventory(
@@ -34,7 +36,8 @@ public class Inventory {
             String purchaseLocation,
             LocalDateTime lastPurchase,
             LocalDateTime lastUsedDate,
-            LocalDateTime expiryDate
+            LocalDateTime expiryDate,
+            Long minQuantity
     ) {
         this.inventoryId = inventoryId;
         this.itemName = itemName;
@@ -45,8 +48,8 @@ public class Inventory {
         this.lastPurchase = lastPurchase;
         this.lastUsedDate = lastUsedDate;
         this.expiryDate = expiryDate;
+        changeMinQuantity(minQuantity);
     }
-
 
     /**
      * 재고 사용 처리
@@ -104,11 +107,22 @@ public class Inventory {
         return LocalDate.now().isAfter(expiryDate.toLocalDate());
     }
 
+    /** 오늘부터 daysThreshold 일 안에 만료되거나 이미 만료된 경우 */
     public boolean isExpiringSoon(int daysThreshold) {
         if (expiryDate == null) {
             return false;
         }
-        return LocalDateTime.now().plusDays(daysThreshold).isAfter(expiryDate);
+        return !expiryDate.toLocalDate().isAfter(LocalDate.now().plusDays(daysThreshold));
+    }
+
+    public boolean isLowStock() {
+        return getQuantity().value() < minQuantity;
+    }
+
+    public void changeMinQuantity(Long minQuantity) {
+        if (minQuantity != null) {
+            this.minQuantity = Quantity.of(minQuantity).value();
+        }
     }
 
     @Override
