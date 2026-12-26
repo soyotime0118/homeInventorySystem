@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>우리집 재고</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>우리집 재고</h1></header>
+
+<main>
+    <section id="stock">
+        <div class="filters">
+            <input id="keyword" type="search" placeholder="물품 이름 검색" aria-label="물품 이름 검색">
+            <select id="locationFilter" aria-label="보관 위치"></select>
+        </div>
+        <ul id="stockList" class="items"></ul>
+    </section>
+
+    <section id="check" hidden>
+        <h2>부족한 물품</h2>
+        <ul id="lowList" class="items"></ul>
+        <h2>7일 안에 만료</h2>
+        <ul id="expiringList" class="items"></ul>
+    </section>
+
+    <section id="add" hidden>
+        <h2>물품 등록</h2>
+        <form id="addForm">
+            <label>이름<input name="itemName" required></label>
+            <label>보관 위치<select name="locationId" required></select></label>
+            <label>수량<input name="quantity" type="number" min="0" value="1" required inputmode="numeric"></label>
+            <label>최소 수량<input name="minQuantity" type="number" min="0" value="1" required inputmode="numeric"></label>
+            <label>유통기한<input name="expiryDate" type="date"></label>
+            <label>브랜드<input name="brand"></label>
+            <label>구매처<input name="purchaseLocation"></label>
+            <button class="primary">등록</button>
+        </form>
+    </section>
+
+    <section id="places" hidden>
+        <h2>보관 위치</h2>
+        <form id="placeForm" class="row">
+            <input name="name" placeholder="예: 냉장고" required aria-label="위치 이름">
+            <button class="primary">추가</button>
+        </form>
+        <ul id="placeList" class="places"></ul>
+    </section>
+</main>
+
+<dialog id="purchaseDialog">
+    <form method="dialog" id="purchaseForm">
+        <h2></h2>
+        <label>구입 수량<input name="quantity" type="number" min="1" value="1" required inputmode="numeric"></label>
+        <label>새 유통기한 (비우면 유지)<input name="expiryDate" type="date"></label>
+        <div class="row">
+            <button value="cancel" formnovalidate>취소</button>
+            <button value="ok" class="primary">구입</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="editDialog">
+    <form method="dialog" id="editForm">
+        <h2>물품 수정</h2>
+        <label>이름<input name="itemName" required></label>
+        <label>보관 위치<select name="locationId"></select></label>
+        <label>최소 수량<input name="minQuantity" type="number" min="0" required inputmode="numeric"></label>
+        <label>유통기한<input name="expiryDate" type="date"></label>
+        <label>브랜드<input name="brand"></label>
+        <label>구매처<input name="purchaseLocation"></label>
+        <div class="row">
+            <button value="delete" class="danger" formnovalidate>삭제</button>
+            <button value="cancel" formnovalidate>취소</button>
+            <button value="ok" class="primary">저장</button>
+        </div>
+    </form>
+</dialog>
+
+<p id="toast" role="status" hidden></p>
+
+<nav>
+    <button data-tab="stock" aria-current="page">재고</button>
+    <button data-tab="check">확인할 것</button>
+    <button data-tab="add">등록</button>
+    <button data-tab="places">위치</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
