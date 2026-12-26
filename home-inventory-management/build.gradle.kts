@@ -30,6 +30,7 @@ dependencies {
     implementation("com.h2database:h2:$H2_VERSION")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springdoc:springdoc-openapi-ui:$SPRINGDOC_OPENAPI_UI_VERSION")
     implementation("org.postgresql:postgresql")
     compileOnly("org.projectlombok:lombok:latest.release")

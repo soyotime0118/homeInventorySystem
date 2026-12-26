@@ -63,12 +63,16 @@ public class InventoryManager implements ManageInventoryInput {
 
         Inventory inventory = inventoryPersistentRepository.loadByInventoryId(
                         InventoryId.of(command.inventoryId()))
-                .orElseThrow();
+                .orElseThrow(() -> new NotFindStockException(InventoryId.of(command.inventoryId())));
+        LocationId locationId = command.hasLocationId() ? new LocationId(command.locationId()) : null;
+        if (locationId != null && !locationOutput.existsById(locationId)) {
+            throw new LocationDoesNotExistException();
+        }
         inventory.changeDetail(
-                command.itemName(),
-                command.brand(),
-                command.purchaseLocation(),
-                new LocationId(command.locationId()),
+                command.hasItemName() ? command.itemName() : null,
+                command.hasBrand() ? command.brand() : null,
+                command.hasPurchaseLocation() ? command.purchaseLocation() : null,
+                locationId,
                 command.purchaseDate(),
                 command.expiryDate());
         return inventoryPersistentRepository.updateInventory(inventory);

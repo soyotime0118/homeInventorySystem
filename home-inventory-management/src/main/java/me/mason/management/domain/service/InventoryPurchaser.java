@@ -6,7 +6,9 @@ import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
+import me.mason.management.application.ports.out.LocationOutput;
 import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.domain.exception.LocationDoesNotExistException;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.Location.LocationId;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +22,12 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
 
     private final ModifyInventoryStateOutput inventoryPersistentRepository;
 
+    private final LocationOutput locationOutput;
+
     @Autowired
-    public InventoryPurchaser(ModifyInventoryStateOutput inventoryPersistentRepository) {
+    public InventoryPurchaser(ModifyInventoryStateOutput inventoryPersistentRepository, LocationOutput locationOutput) {
         this.inventoryPersistentRepository = inventoryPersistentRepository;
+        this.locationOutput = locationOutput;
     }
 
     @Override
@@ -38,10 +43,14 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
     @Override
     @Transactional
     public Inventory purchaseNewInventory(PurchaseNewInventoryCommand command) {
+        LocationId locationId = new LocationId((long) command.getLocationId());
+        if (!locationOutput.existsById(locationId)) {
+            throw new LocationDoesNotExistException();
+        }
         Inventory newInventory = Inventory.builder()
                 .itemName(command.getName())
                 .quantity(Inventory.Quantity.of(command.getQuantity()))
-                .locationId(new LocationId((long) command.getLocationId()))
+                .locationId(locationId)
                 .brand(command.getBrandName())
                 .purchaseLocation(command.getPurchaseLocation())
                 .lastPurchase(java.time.LocalDateTime.now())

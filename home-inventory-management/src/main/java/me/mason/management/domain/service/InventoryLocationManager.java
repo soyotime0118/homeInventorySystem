@@ -1,7 +1,10 @@
 package me.mason.management.domain.service;
 
 import me.mason.management.application.ports.in.UpdateInventoryLocationInput;
+import me.mason.management.application.ports.out.LocationOutput;
 import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.domain.exception.LocationDoesNotExistException;
+import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Location.LocationId;
@@ -14,15 +17,21 @@ public class InventoryLocationManager implements UpdateInventoryLocationInput {
 
     private final ModifyInventoryStateOutput repository;
 
+    private final LocationOutput locationOutput;
+
     @Autowired
-    public InventoryLocationManager(ModifyInventoryStateOutput repository) {
+    public InventoryLocationManager(ModifyInventoryStateOutput repository, LocationOutput locationOutput) {
         this.repository = repository;
+        this.locationOutput = locationOutput;
     }
 
     @Override
     @Transactional
     public Inventory updateInventoryLocation(InventoryId inventoryId, LocationId locationId) {
+        if (!locationOutput.existsById(locationId)) {
+            throw new LocationDoesNotExistException();
+        }
         return repository.updateInventoryLocation(inventoryId, locationId)
-                .orElseThrow(() -> new IllegalArgumentException("Inventory not found: " + inventoryId));
+                .orElseThrow(() -> new NotFindStockException(inventoryId));
     }
 }

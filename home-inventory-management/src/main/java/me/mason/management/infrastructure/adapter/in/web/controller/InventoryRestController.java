@@ -20,11 +20,14 @@ import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.infrastructure.adapter.in.web.response.InventoryResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.validation.constraints.Min;
 
 
+@Validated
 @RequestMapping("inventory")
 @RestController
 public class InventoryRestController {
@@ -54,7 +57,7 @@ public class InventoryRestController {
     @PatchMapping("/use/{inventoryId}/{quantity}")
     public long useInventory(
             @Parameter(description = "사용하려는 재고ID") @PathVariable Long inventoryId,
-            @Parameter(description = "사용수량") @PathVariable Integer quantity) {
+            @Parameter(description = "사용수량") @PathVariable @Min(1) Integer quantity) {
         return useInventoryInput.usingInventory(InventoryId.of(inventoryId), Quantity.of(quantity));
     }
 
@@ -71,7 +74,7 @@ public class InventoryRestController {
 
     @Operation(summary = "신규 재고구입")
     @PostMapping("/purchase")
-    public ResponseEntity<InventoryResponse> purchaseInventory(@RequestBody PurchaseNewInventoryCommand command) {
+    public ResponseEntity<InventoryResponse> purchaseInventory(@Valid @RequestBody PurchaseNewInventoryCommand command) {
         Inventory inventory = purchaseInventoryInput.purchaseNewInventory(command);
         return ResponseEntity.ok(InventoryResponse.from(inventory));
     }
