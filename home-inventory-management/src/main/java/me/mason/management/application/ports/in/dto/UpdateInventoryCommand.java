@@ -3,7 +3,7 @@ package me.mason.management.application.ports.in.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Schema(description = "재고 수정을 위한 필수 정보")
 public record UpdateInventoryCommand(
@@ -12,8 +12,8 @@ public record UpdateInventoryCommand(
         Long locationId,
         String brand,
         String purchaseLocation,
-        @Schema(description = "구매일 (ISO-8601)") LocalDateTime purchaseDate,
-        @Schema(description = "유통기한 (ISO-8601)") LocalDateTime expiryDate
+        @Schema(description = "구매일 (yyyy-MM-dd)") LocalDate purchaseDate,
+        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate
 ) {
     @Builder
     public UpdateInventoryCommand {

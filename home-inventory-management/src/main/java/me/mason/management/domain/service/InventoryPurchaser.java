@@ -1,5 +1,6 @@
 package me.mason.management.domain.service;
 
+import java.time.LocalDate;
 import lombok.extern.slf4j.Slf4j;
 import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.domain.exception.NotFindStockException;
@@ -33,10 +34,17 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
     @Override
     @Transactional
     public Inventory purchaseInventory(InventoryId inventoryId, Quantity quantity) {
+        return purchaseInventory(inventoryId, quantity, null);
+    }
+
+    @Override
+    @Transactional
+    public Inventory purchaseInventory(InventoryId inventoryId, Quantity quantity, LocalDate expiryDate) {
         Inventory inventory = inventoryPersistentRepository.loadByInventoryId(inventoryId)
                 .orElseThrow(() -> new NotFindStockException(inventoryId));
         log.info("InventoryId {} is purchase, quantity : {}", inventoryId, quantity);
         inventory.plusStock(quantity);
+        inventory.changeExpiryDate(expiryDate);
         return inventoryPersistentRepository.updateInventory(inventory);
     }
 
@@ -54,6 +62,7 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
                 .brand(command.getBrandName())
                 .purchaseLocation(command.getPurchaseLocation())
                 .lastPurchase(java.time.LocalDateTime.now())
+                .expiryDate(Inventory.newExpiryDate(command.getExpiryDate()))
                 .build();
         return inventoryPersistentRepository.addInventory(newInventory);
     }

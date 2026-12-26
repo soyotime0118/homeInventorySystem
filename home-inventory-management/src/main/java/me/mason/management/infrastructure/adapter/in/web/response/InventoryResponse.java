@@ -1,5 +1,6 @@
 package me.mason.management.infrastructure.adapter.in.web.response;
 
+import java.time.LocalDateTime;
 import io.swagger.v3.oas.annotations.media.Schema;
 import me.mason.management.domain.model.Inventory;
 
@@ -8,9 +9,11 @@ public record InventoryResponse(
         String inventoryId,
         String itemName,
         long quantity,
+        Long locationId,
         String brand,
         String purchaseLocation,
         String lastPurchase,
+        String lastUsedDate,
         String expiryDate
 ) {
     public static InventoryResponse from(Inventory inventory) {
@@ -18,10 +21,16 @@ public record InventoryResponse(
                 inventory.getInventoryId().getValue().toString(),
                 inventory.getItemName(),
                 inventory.getQuantity().asLong(),
+                inventory.getLocationId() != null ? inventory.getLocationId().value() : null,
                 inventory.getBrand(),
                 inventory.getPurchaseLocation(),
-                inventory.getLastPurchase() != null ? inventory.getLastPurchase().toString() : null,
-                inventory.getExpiryDate() != null ? inventory.getExpiryDate().toString() : null
+                date(inventory.getLastPurchase()),
+                date(inventory.getLastUsedDate()),
+                date(inventory.getExpiryDate())
         );
+    }
+
+    private static String date(LocalDateTime value) {
+        return value != null ? value.toLocalDate().toString() : null;
     }
 }

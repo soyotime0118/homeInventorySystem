@@ -1,5 +1,6 @@
 package me.mason.management.infrastructure.adapter.in.web;
 
+import me.mason.management.domain.exception.InvalidExpiryDateException;
 import me.mason.management.domain.exception.ExpiredStockException;
 import me.mason.management.domain.exception.InvalidQuantityException;
 import me.mason.management.domain.exception.LocationDoesNotExistException;
@@ -28,6 +29,7 @@ public class GlobalExceptionHandler {
             LocationDoesNotExistException.class,
             NotEnoughStockException.class,
             ExpiredStockException.class,
+            InvalidExpiryDateException.class,
             InvalidQuantityException.class,
             ConstraintViolationException.class
     })

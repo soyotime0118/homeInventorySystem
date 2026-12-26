@@ -1,5 +1,6 @@
 package me.mason.management.application.ports.in.dto;
 
+import java.time.LocalDate;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import me.mason.management.domain.model.Inventory.Quantity;
@@ -10,7 +11,8 @@ public record RegisterInventoryCommand(
         int quantity,
         int locationId,
         String brand,
-        String purchaseLocation
+        String purchaseLocation,
+        @Schema(description = "유통기한 (yyyy-MM-dd)") LocalDate expiryDate
 ) {
     @Builder
     public RegisterInventoryCommand {

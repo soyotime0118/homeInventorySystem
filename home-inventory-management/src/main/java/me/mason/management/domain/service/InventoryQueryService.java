@@ -1,5 +1,7 @@
 package me.mason.management.domain.service;
 
+import me.mason.management.domain.model.Inventory.InventoryId;
+import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.application.ports.in.SearchInventoryInput;
 import me.mason.management.application.ports.out.LocationOutput;
 import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
@@ -51,5 +53,16 @@ public class InventoryQueryService implements SearchInventoryInput {
         } else {
             return inventories;
         }
+    }
+
+    @Override
+    public List<Inventory> findAll() {
+        return repository.findAll();
+    }
+
+    @Override
+    public Inventory findById(InventoryId inventoryId) {
+        return repository.loadByInventoryId(inventoryId)
+                .orElseThrow(() -> new NotFindStockException(inventoryId));
     }
 }

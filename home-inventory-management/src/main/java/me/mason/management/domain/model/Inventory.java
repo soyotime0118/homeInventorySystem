@@ -1,5 +1,7 @@
 package me.mason.management.domain.model;
 
+import java.time.LocalDate;
+import me.mason.management.domain.exception.InvalidExpiryDateException;
 import me.mason.management.domain.exception.ExpiredStockException;
 import lombok.*;
 import me.mason.management.domain.exception.InvalidQuantityException;
@@ -73,11 +75,33 @@ public class Inventory {
         this.lastPurchase = LocalDateTime.now();
     }
 
+    /**
+     * 새로 입력하는 유통기한을 저장 형식으로 변환한다. 입력하지 않으면 비워 둔다.
+     *
+     * @throws InvalidExpiryDateException 오늘보다 이전 날짜인 경우
+     */
+    public static LocalDateTime newExpiryDate(LocalDate expiryDate) {
+        if (expiryDate == null) {
+            return null;
+        }
+        if (expiryDate.isBefore(LocalDate.now())) {
+            throw new InvalidExpiryDateException();
+        }
+        return expiryDate.atStartOfDay();
+    }
+
+    public void changeExpiryDate(LocalDate expiryDate) {
+        if (expiryDate != null) {
+            this.expiryDate = newExpiryDate(expiryDate);
+        }
+    }
+
     public boolean isExpired() {
         if (expiryDate == null) {
             return false;
         }
-        return LocalDateTime.now().isAfter(expiryDate);
+        // 유통기한 당일까지는 만료가 아니다
+        return LocalDate.now().isAfter(expiryDate.toLocalDate());
     }
 
     public boolean isExpiringSoon(int daysThreshold) {

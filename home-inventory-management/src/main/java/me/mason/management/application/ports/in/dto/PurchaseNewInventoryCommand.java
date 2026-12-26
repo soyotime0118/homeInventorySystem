@@ -1,5 +1,6 @@
 package me.mason.management.application.ports.in.dto;
 
+import java.time.LocalDate;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,6 +24,9 @@ public class PurchaseNewInventoryCommand {
     private String purchaseLocation;
 
     private String brandName;
+
+    @Schema(description = "유통기한 (yyyy-MM-dd)")
+    private LocalDate expiryDate;
 
     public PurchaseNewInventoryCommand(
             String name,
