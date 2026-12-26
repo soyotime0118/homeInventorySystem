@@ -17,9 +17,6 @@ public class InventoryFactory {
      * @return 생성된 Inventory 객체
      */
     public static Inventory createInventory(RegisterInventoryCommand command) {
-        // 만료일을 기본값으로 설정 (예: 현재 날짜로부터 1년 후)
-        LocalDateTime defaultExpiryDate = LocalDateTime.now().plusYears(1);
-
         return withoutId(
                 command.itemName(),
                 command.quantity(),
@@ -27,7 +24,7 @@ public class InventoryFactory {
                 command.brand(),
                 command.purchaseLocation(),
                 LocalDateTime.now(), // 마지막 구매 일시를 현재 시간으로 설정
-                defaultExpiryDate
+                Inventory.newExpiryDate(command.expiryDate())
         ).build();
     }
 
@@ -116,9 +113,6 @@ public class InventoryFactory {
             LocalDateTime lastPurchase,
             LocalDateTime expiryDate
     ) {
-        if (expiryDate.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("만료일은 현재 날짜보다 이후여야 합니다.");
-        }
         return defaultBuilder(
                 null,
                 itemName,

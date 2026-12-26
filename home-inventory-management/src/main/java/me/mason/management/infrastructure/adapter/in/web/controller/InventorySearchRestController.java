@@ -1,5 +1,7 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
+import org.springframework.web.bind.annotation.PathVariable;
+import me.mason.management.domain.model.Inventory.InventoryId;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import me.mason.management.application.ports.in.SearchInventoryInput;
@@ -18,6 +20,18 @@ import java.util.List;
 public class InventorySearchRestController {
 
     private final SearchInventoryInput searchInventoryInput;
+
+    @Operation(summary = "전체 재고 조회")
+    @GetMapping
+    public List<InventoryResponse> list() {
+        return searchInventoryInput.findAll().stream().map(InventoryResponse::from).toList();
+    }
+
+    @Operation(summary = "재고 단건 조회")
+    @GetMapping("/{inventoryId}")
+    public InventoryResponse get(@PathVariable Long inventoryId) {
+        return InventoryResponse.from(searchInventoryInput.findById(InventoryId.of(inventoryId)));
+    }
 
     @Operation(summary = "상품 이름검색")
     @GetMapping("/search/like")

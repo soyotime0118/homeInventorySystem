@@ -73,8 +73,8 @@ public class InventoryManager implements ManageInventoryInput {
                 command.hasBrand() ? command.brand() : null,
                 command.hasPurchaseLocation() ? command.purchaseLocation() : null,
                 locationId,
-                command.purchaseDate(),
-                command.expiryDate());
+                command.purchaseDate() != null ? command.purchaseDate().atStartOfDay() : null,
+                command.expiryDate() != null ? command.expiryDate().atStartOfDay() : null);
         return inventoryPersistentRepository.updateInventory(inventory);
     }
 

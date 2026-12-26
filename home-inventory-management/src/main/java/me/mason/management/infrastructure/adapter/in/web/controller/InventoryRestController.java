@@ -1,5 +1,8 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.RequestParam;
+import java.time.LocalDate;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -67,8 +70,10 @@ public class InventoryRestController {
             @Parameter(description = "구입할 재고 ID", required = true)
             @PathVariable("inventoryId") Long inventoryId,
             @Parameter(description = "구입할 수량", required = true)
-            @PathVariable @Min(1) Integer quantity) {
-        Inventory inventory = purchaseInventoryInput.purchaseInventory(InventoryId.of(inventoryId), Quantity.of(quantity));
+            @PathVariable @Min(1) Integer quantity,
+            @Parameter(description = "새 유통기한 (yyyy-MM-dd)")
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate expiryDate) {
+        Inventory inventory = purchaseInventoryInput.purchaseInventory(InventoryId.of(inventoryId), Quantity.of(quantity), expiryDate);
         return ResponseEntity.ok(InventoryResponse.from(inventory));
     }
 
