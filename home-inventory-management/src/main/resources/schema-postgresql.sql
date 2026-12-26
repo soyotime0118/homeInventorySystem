@@ -73,8 +73,10 @@ CREATE TABLE items
     last_used_date    DATE,
     expiry_date       DATE,
     quantity          INT DEFAULT 0,
-    location_id       INT
+    location_id       INT,
+    min_quantity      INT NOT NULL DEFAULT 1
 );
+ALTER TABLE items ADD COLUMN IF NOT EXISTS min_quantity INT NOT NULL DEFAULT 1;
 
 COMMENT
 ON COLUMN items.item_id IS '물품 고유 ID';

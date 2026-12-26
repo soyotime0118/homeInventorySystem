@@ -17,7 +17,7 @@ public class InventoryFactory {
      * @return 생성된 Inventory 객체
      */
     public static Inventory createInventory(RegisterInventoryCommand command) {
-        return withoutId(
+        Inventory inventory = withoutId(
                 command.itemName(),
                 command.quantity(),
                 command.locationId(),
@@ -26,6 +26,8 @@ public class InventoryFactory {
                 LocalDateTime.now(), // 마지막 구매 일시를 현재 시간으로 설정
                 Inventory.newExpiryDate(command.expiryDate())
         ).build();
+        inventory.changeMinQuantity(command.minQuantity());
+        return inventory;
     }
 
 

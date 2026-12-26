@@ -75,6 +75,7 @@ public class InventoryManager implements ManageInventoryInput {
                 locationId,
                 command.purchaseDate() != null ? command.purchaseDate().atStartOfDay() : null,
                 command.expiryDate() != null ? command.expiryDate().atStartOfDay() : null);
+        inventory.changeMinQuantity(command.minQuantity());
         return inventoryPersistentRepository.updateInventory(inventory);
     }
 

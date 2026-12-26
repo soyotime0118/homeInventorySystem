@@ -13,7 +13,7 @@ import java.util.Optional;
 public class InventoryMapper {
 
     public Inventory mapToDomain(InventoryEntity inventoryEntity) {
-        return InventoryFactory
+        Inventory inventory = InventoryFactory
                 .withId(
                         InventoryId.of(inventoryEntity.getId()),
                         inventoryEntity.getItemName(),
@@ -25,6 +25,8 @@ public class InventoryMapper {
                         inventoryEntity.getLastUsedDate(),
                         inventoryEntity.getExpiryDate()
                 );
+        inventory.changeMinQuantity(inventoryEntity.getMinQuantity());
+        return inventory;
     }
 
     public InventoryEntity mapToJpaEntity(Inventory inventory) {
@@ -41,7 +43,8 @@ public class InventoryMapper {
                 inventory.getPurchaseLocation(),
                 inventory.getLastPurchase(),
                 inventory.getLastUsedDate(),
-                inventory.getExpiryDate()
+                inventory.getExpiryDate(),
+                inventory.getMinQuantity()
         );
     }
 }

@@ -1,5 +1,7 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
+import javax.validation.constraints.Min;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +18,7 @@ import java.util.List;
 
 @RequestMapping("inventory")
 @RequiredArgsConstructor
+@Validated
 @RestController
 public class InventorySearchRestController {
 
@@ -25,6 +28,18 @@ public class InventorySearchRestController {
     @GetMapping
     public List<InventoryResponse> list() {
         return searchInventoryInput.findAll().stream().map(InventoryResponse::from).toList();
+    }
+
+    @Operation(summary = "부족한 재고 조회")
+    @GetMapping("/low-stock")
+    public List<InventoryResponse> lowStock() {
+        return searchInventoryInput.findLowStock().stream().map(InventoryResponse::from).toList();
+    }
+
+    @Operation(summary = "유통기한 임박 재고 조회")
+    @GetMapping("/expiring")
+    public List<InventoryResponse> expiring(@RequestParam(defaultValue = "7") @Min(0) int days) {
+        return searchInventoryInput.findExpiring(days).stream().map(InventoryResponse::from).toList();
     }
 
     @Operation(summary = "재고 단건 조회")
