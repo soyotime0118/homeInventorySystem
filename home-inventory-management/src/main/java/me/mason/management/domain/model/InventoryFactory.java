@@ -1,32 +1,46 @@
 package me.mason.management.domain.model;
 
-import me.mason.management.application.ports.in.dto.RegisterInventoryCommand;
 import me.mason.management.domain.model.Inventory.InventoryBuilder;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Inventory.Quantity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class InventoryFactory {
 
     /**
-     * RegisterInventoryCommand를 사용하여 Inventory 객체를 생성합니다.
+     * 새로 등록하는 Inventory 객체를 생성합니다.
      *
-     * @param command 물품 등록 정보를 담은 커맨드 객체
+     * @param itemName         물품명
+     * @param quantity         수량
+     * @param locationId       위치 ID
+     * @param brand            브랜드 이름
+     * @param purchaseLocation 구매 위치
+     * @param expiryDate       유통기한, 없으면 null
+     * @param minQuantity      최소 수량, null 이면 기본값
      * @return 생성된 Inventory 객체
      */
-    public static Inventory createInventory(RegisterInventoryCommand command) {
+    public static Inventory createInventory(
+            String itemName,
+            long quantity,
+            long locationId,
+            String brand,
+            String purchaseLocation,
+            LocalDate expiryDate,
+            Long minQuantity
+    ) {
         Inventory inventory = withoutId(
-                command.itemName(),
-                command.quantity(),
-                command.locationId(),
-                command.brand(),
-                command.purchaseLocation(),
+                itemName,
+                quantity,
+                locationId,
+                brand,
+                purchaseLocation,
                 LocalDateTime.now(), // 마지막 구매 일시를 현재 시간으로 설정
-                Inventory.newExpiryDate(command.expiryDate())
+                Inventory.newExpiryDate(expiryDate)
         ).build();
-        inventory.changeMinQuantity(command.minQuantity());
+        inventory.changeMinQuantity(minQuantity);
         return inventory;
     }
 

@@ -40,7 +40,14 @@ public class InventoryManager implements ManageInventoryInput {
     @Transactional
     public Inventory registerInventory(RegisterInventoryCommand command) {
 
-        Inventory createdInventory = InventoryFactory.createInventory(command);
+        Inventory createdInventory = InventoryFactory.createInventory(
+                command.itemName(),
+                command.quantity(),
+                command.locationId(),
+                command.brand(),
+                command.purchaseLocation(),
+                command.expiryDate(),
+                command.minQuantity());
 
         boolean isLocationExists = locationOutput.existsById(createdInventory.getLocationId());
         if (!isLocationExists) {
