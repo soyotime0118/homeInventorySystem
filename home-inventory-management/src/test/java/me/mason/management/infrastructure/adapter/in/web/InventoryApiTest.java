@@ -1,7 +1,7 @@
 package me.mason.management.infrastructure.adapter.in.web;
 
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.Location.LocationId;
@@ -36,7 +36,7 @@ class InventoryApiTest {
     MockMvc mockMvc;
 
     @Autowired
-    ModifyInventoryStateOutput inventories;
+    InventoryOutput inventories;
 
     @Autowired
     LocationOutput locations;
@@ -135,7 +135,7 @@ class InventoryApiTest {
     }
 
     private long save(LocalDateTime expiryDate) {
-        return inventories.addInventory(Inventory.builder()
+        return inventories.save(Inventory.builder()
                         .itemName("우유")
                         .quantity(Quantity.of(5))
                         .locationId(new LocationId(locationId))

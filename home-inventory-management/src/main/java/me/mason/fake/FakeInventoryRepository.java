@@ -1,6 +1,6 @@
 package me.mason.fake;
 
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Location.LocationId;
@@ -8,7 +8,7 @@ import me.mason.management.domain.model.Location.LocationId;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class FakeInventoryRepository implements ModifyInventoryStateOutput {
+public class FakeInventoryRepository implements InventoryOutput {
 
     private Map<InventoryId, Inventory> idInventoryMap = new HashMap<>();
 
@@ -20,33 +20,25 @@ public class FakeInventoryRepository implements ModifyInventoryStateOutput {
     }
 
     @Override
-    public void modifyInventory(Inventory inventory) {
-        idInventoryMap.put(inventory.getInventoryId(), inventory);
-    }
-
-
-    @Override
     public Optional<Inventory> loadByInventoryId(InventoryId inventoryId) {
         return Optional.ofNullable(idInventoryMap.get(inventoryId));
     }
 
     @Override
-    public Inventory addInventory(Inventory createdInventory) {
-        long nextValue = idInventoryMap.keySet()
-                                 .stream()
-                                 .max(Comparator.comparing(InventoryId::getValue))
-                                 .map(InventoryId::getValue)
-                                 .orElse(0L) + 1;
-        InventoryId nextId = InventoryId.of(nextValue);
-        Inventory newInventory = createdInventory.toBuilder().inventoryId(nextId).build();
-        idInventoryMap.put(nextId, newInventory);
-        return newInventory;
+    public Inventory save(Inventory inventory) {
+        Inventory saved = inventory.getInventoryId() != null
+                ? inventory
+                : inventory.toBuilder().inventoryId(nextId()).build();
+        idInventoryMap.put(saved.getInventoryId(), saved);
+        return saved;
     }
 
-    @Override
-    public Inventory updateInventory(Inventory inventory) {
-        idInventoryMap.put(inventory.getInventoryId(), inventory);
-        return inventory;
+    private InventoryId nextId() {
+        long max = idInventoryMap.keySet().stream()
+                .mapToLong(InventoryId::getValue)
+                .max()
+                .orElse(0L);
+        return InventoryId.of(max + 1);
     }
 
     @Override
@@ -71,17 +63,6 @@ public class FakeInventoryRepository implements ModifyInventoryStateOutput {
         return idInventoryMap.values().stream()
                 .filter(inv -> Objects.equals(inv.getLocationId(), locationId))
                 .collect(Collectors.toList());
-    }
-
-    @Override
-    public Optional<Inventory> updateInventoryLocation(InventoryId inventoryId, LocationId locationId) {
-        Inventory current = idInventoryMap.get(inventoryId);
-        if (current == null) {
-            return Optional.empty();
-        }
-        Inventory updated = current.toBuilder().locationId(locationId).build();
-        idInventoryMap.put(inventoryId, updated);
-        return Optional.of(updated);
     }
 
     @Override

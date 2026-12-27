@@ -2,7 +2,7 @@ package me.mason.management.infrastructure.adapter.out.persistent;
 
 import me.mason.management.HomeInventoryManagementApplication;
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -46,7 +46,7 @@ class SchemaPersistenceTest {
         }
 
         try (ConfigurableApplicationContext context = start()) {
-            assertThat(context.getBean(ModifyInventoryStateOutput.class).findAll())
+            assertThat(context.getBean(InventoryOutput.class).findAll())
                     .singleElement()
                     .satisfies(item -> assertThat(item.getMinQuantity()).isEqualTo(1));
         }

@@ -3,7 +3,7 @@ package me.mason.management.domain.service;
 import lombok.extern.slf4j.Slf4j;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
 import me.mason.management.application.ports.in.UseInventoryInput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Inventory.Quantity;
@@ -29,7 +29,7 @@ class InventoryConcurrencyServiceIT {
     PurchaseInventoryInput purchaseInventory;
 
     @Autowired
-    ModifyInventoryStateOutput repository;
+    InventoryOutput repository;
 
     @DisplayName("서비스 계층: 동시에 사용/구입 실행시 최종 수량 검증")
     @Test
@@ -38,7 +38,7 @@ class InventoryConcurrencyServiceIT {
         int useCalls = 50;      // -50
         int purchaseCalls = 20; // +20
 
-        repository.addInventory(Inventory.builder().inventoryId(InventoryId.of(1L)).itemName("name").quantity(Quantity.of(100)).build());
+        repository.save(Inventory.builder().inventoryId(InventoryId.of(1L)).itemName("name").quantity(Quantity.of(100)).build());
 
 
         int total = useCalls + purchaseCalls;

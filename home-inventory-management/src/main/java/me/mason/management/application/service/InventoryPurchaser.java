@@ -8,7 +8,7 @@ import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.exception.LocationDoesNotExistException;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.Location.LocationId;
@@ -21,12 +21,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class InventoryPurchaser implements PurchaseInventoryInput {
 
-    private final ModifyInventoryStateOutput inventoryPersistentRepository;
+    private final InventoryOutput inventoryPersistentRepository;
 
     private final LocationOutput locationOutput;
 
     @Autowired
-    public InventoryPurchaser(ModifyInventoryStateOutput inventoryPersistentRepository, LocationOutput locationOutput) {
+    public InventoryPurchaser(InventoryOutput inventoryPersistentRepository, LocationOutput locationOutput) {
         this.inventoryPersistentRepository = inventoryPersistentRepository;
         this.locationOutput = locationOutput;
     }
@@ -45,7 +45,7 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
         log.info("InventoryId {} is purchase, quantity : {}", inventoryId, quantity);
         inventory.plusStock(quantity);
         inventory.changeExpiryDate(expiryDate);
-        return inventoryPersistentRepository.updateInventory(inventory);
+        return inventoryPersistentRepository.save(inventory);
     }
 
     @Override
@@ -65,7 +65,7 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
                 .expiryDate(Inventory.newExpiryDate(command.getExpiryDate()))
                 .minQuantity(command.getMinQuantity())
                 .build();
-        return inventoryPersistentRepository.addInventory(newInventory);
+        return inventoryPersistentRepository.save(newInventory);
     }
 
 }

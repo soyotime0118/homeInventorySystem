@@ -21,7 +21,7 @@ class InventoryPersistentAdapterIntegrationTest {
 
 //    @Test
 //    void testSaveInventory() {
-//        Inventory savedInventory = inventoryPersistentAdapter.addInventory(
+//        Inventory savedInventory = inventoryPersistentAdapter.save(
 //                TEST_ITEM_NAME,
 //                INITIAL_QUANTITY,
 //                INITIAL_LOCATION_ID,

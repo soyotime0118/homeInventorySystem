@@ -119,6 +119,10 @@ public class Inventory {
         return getQuantity().value() < minQuantity;
     }
 
+    public void changeLocation(LocationId locationId) {
+        this.locationId = locationId;
+    }
+
     public void changeMinQuantity(Long minQuantity) {
         if (minQuantity != null) {
             this.minQuantity = Quantity.of(minQuantity).value();

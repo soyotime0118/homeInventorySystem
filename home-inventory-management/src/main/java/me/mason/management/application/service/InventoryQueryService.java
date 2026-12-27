@@ -5,7 +5,7 @@ import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.application.ports.in.SearchInventoryInput;
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Location.LocationId;
 import org.apache.commons.lang3.StringUtils;
@@ -18,14 +18,14 @@ import java.util.List;
 @Service
 public class InventoryQueryService implements SearchInventoryInput {
 
-    private final ModifyInventoryStateOutput repository;
+    private final InventoryOutput repository;
 
     private final LocationOutput locationOutput;
 
 
     @Autowired
     public InventoryQueryService(
-            ModifyInventoryStateOutput repository,
+            InventoryOutput repository,
             LocationOutput locationOutput) {
         this.repository = repository;
         this.locationOutput = locationOutput;
