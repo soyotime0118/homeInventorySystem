@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.domain.model.Inventory;
+import me.mason.management.domain.model.InventoryFactory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
 import me.mason.management.application.ports.out.LocationOutput;
@@ -55,16 +56,14 @@ public class InventoryPurchaser implements PurchaseInventoryInput {
         if (!locationOutput.existsById(locationId)) {
             throw new LocationDoesNotExistException();
         }
-        Inventory newInventory = Inventory.builder()
-                .itemName(command.getName())
-                .quantity(Inventory.Quantity.of(command.getQuantity()))
-                .locationId(locationId)
-                .brand(command.getBrandName())
-                .purchaseLocation(command.getPurchaseLocation())
-                .lastPurchase(java.time.LocalDateTime.now())
-                .expiryDate(Inventory.newExpiryDate(command.getExpiryDate()))
-                .minQuantity(command.getMinQuantity())
-                .build();
+        Inventory newInventory = InventoryFactory.createPurchased(
+                command.getName(),
+                command.getQuantity(),
+                command.getLocationId(),
+                command.getBrandName(),
+                command.getPurchaseLocation(),
+                command.getExpiryDate(),
+                command.getMinQuantity());
         return inventoryPersistentRepository.save(newInventory);
     }
 

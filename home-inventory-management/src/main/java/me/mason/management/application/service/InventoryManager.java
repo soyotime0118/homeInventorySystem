@@ -40,7 +40,7 @@ public class InventoryManager implements ManageInventoryInput {
     @Transactional
     public Inventory registerInventory(RegisterInventoryCommand command) {
 
-        Inventory createdInventory = InventoryFactory.createInventory(
+        Inventory createdInventory = InventoryFactory.createRegistered(
                 command.itemName(),
                 command.quantity(),
                 command.locationId(),
