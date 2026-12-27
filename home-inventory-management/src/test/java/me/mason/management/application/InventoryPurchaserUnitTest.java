@@ -10,7 +10,7 @@ import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
 import me.mason.management.domain.model.Location.LocationId;
-import me.mason.management.domain.service.InventoryPurchaser;
+import me.mason.management.application.service.InventoryPurchaser;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

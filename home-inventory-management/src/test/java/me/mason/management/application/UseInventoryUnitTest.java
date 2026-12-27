@@ -10,7 +10,7 @@ import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.InventoryFactory;
 import me.mason.management.domain.model.Location.LocationId;
-import me.mason.management.domain.service.UseInventory;
+import me.mason.management.application.service.UseInventory;
 import org.junit.jupiter.api.*;
 
 import java.time.LocalDateTime;

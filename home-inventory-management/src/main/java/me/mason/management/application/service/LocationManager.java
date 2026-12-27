@@ -1,4 +1,4 @@
-package me.mason.management.domain.service;
+package me.mason.management.application.service;
 
 import me.mason.management.application.ports.in.ManageLocationInput;
 import me.mason.management.application.ports.out.LocationOutput;

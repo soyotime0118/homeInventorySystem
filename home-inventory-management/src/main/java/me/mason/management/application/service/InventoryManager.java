@@ -1,4 +1,4 @@
-package me.mason.management.domain.service;
+package me.mason.management.application.service;
 
 import lombok.extern.slf4j.Slf4j;
 import me.mason.management.application.ports.in.ManageInventoryInput;
