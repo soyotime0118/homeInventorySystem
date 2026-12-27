@@ -11,7 +11,7 @@ import java.util.Objects;
 public class InventoryFactory {
 
     /**
-     * 새로 등록하는 Inventory 객체를 생성합니다.
+     * 이미 갖고 있던 물건을 등록합니다. 언제 샀는지 알 수 없으므로 구매 일시는 비워 둡니다.
      *
      * @param itemName         물품명
      * @param quantity         수량
@@ -22,12 +22,42 @@ public class InventoryFactory {
      * @param minQuantity      최소 수량, null 이면 기본값
      * @return 생성된 Inventory 객체
      */
-    public static Inventory createInventory(
+    public static Inventory createRegistered(
             String itemName,
             long quantity,
             long locationId,
             String brand,
             String purchaseLocation,
+            LocalDate expiryDate,
+            Long minQuantity
+    ) {
+        return create(itemName, quantity, locationId, brand, purchaseLocation, null, expiryDate, minQuantity);
+    }
+
+    /**
+     * 새로 구매한 물건을 추가합니다. 구매 일시는 현재 시간입니다.
+     * 인자는 {@link #createRegistered} 와 같습니다.
+     */
+    public static Inventory createPurchased(
+            String itemName,
+            long quantity,
+            long locationId,
+            String brand,
+            String purchaseLocation,
+            LocalDate expiryDate,
+            Long minQuantity
+    ) {
+        return create(itemName, quantity, locationId, brand, purchaseLocation,
+                LocalDateTime.now(), expiryDate, minQuantity);
+    }
+
+    private static Inventory create(
+            String itemName,
+            long quantity,
+            long locationId,
+            String brand,
+            String purchaseLocation,
+            LocalDateTime lastPurchase,
             LocalDate expiryDate,
             Long minQuantity
     ) {
@@ -37,7 +67,7 @@ public class InventoryFactory {
                 locationId,
                 brand,
                 purchaseLocation,
-                LocalDateTime.now(), // 마지막 구매 일시를 현재 시간으로 설정
+                lastPurchase,
                 Inventory.newExpiryDate(expiryDate)
         ).build();
         inventory.changeMinQuantity(minQuantity);

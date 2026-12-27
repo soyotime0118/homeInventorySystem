@@ -53,8 +53,21 @@ class InventoryExpiryAndQueryApiTest {
 
         assertThat(actual.get("expiryDate").asText()).isEqualTo(NEXT_MONTH);
         assertThat(actual.get("locationId").asLong()).isEqualTo(locationId);
-        assertThat(actual.get("lastPurchase").asText()).isEqualTo(LocalDate.now().toString());
         assertThat(actual.get("lastUsedDate").isNull()).isTrue();
+    }
+
+    @Test
+    @DisplayName("등록은 이미 갖고 있던 물건이므로 구매일을 남기지 않는다")
+    void registerHasNoPurchaseDate() throws Exception {
+        assertThat(register("").get("lastPurchase").isNull()).isTrue();
+    }
+
+    @Test
+    @DisplayName("신규 구입은 오늘을 구매일로 남긴다")
+    void purchaseNewRecordsPurchaseDate() throws Exception {
+        JsonNode actual = call(post("/inventory/purchase"), newItem(""), 200);
+
+        assertThat(actual.get("lastPurchase").asText()).isEqualTo(LocalDate.now().toString());
     }
 
     @Test
