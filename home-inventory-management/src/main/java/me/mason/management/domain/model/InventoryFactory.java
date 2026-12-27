@@ -1,12 +1,11 @@
 package me.mason.management.domain.model;
 
-import me.mason.management.domain.model.Inventory.InventoryBuilder;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Inventory.Quantity;
+import me.mason.management.domain.model.Location.LocationId;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class InventoryFactory {
 
@@ -51,6 +50,47 @@ public class InventoryFactory {
                 LocalDateTime.now(), expiryDate, minQuantity);
     }
 
+    /**
+     * 저장된 재고를 복원합니다. 이미 저장된 값이므로 유통기한이 지났는지 검사하지 않습니다.
+     *
+     * @param inventoryId      저장된 InventoryId
+     * @param itemName         물품명
+     * @param quantity         수량
+     * @param locationId       위치 ID
+     * @param brand            브랜드 이름
+     * @param purchaseLocation 구매 위치
+     * @param lastPurchase     마지막 구매 일시
+     * @param lastUsedDate     마지막 사용 일시
+     * @param expiryDate       유통기한
+     * @param minQuantity      최소 수량, null 이면 기본값
+     * @return 복원한 Inventory 객체
+     */
+    public static Inventory restore(
+            InventoryId inventoryId,
+            String itemName,
+            long quantity,
+            LocationId locationId,
+            String brand,
+            String purchaseLocation,
+            LocalDateTime lastPurchase,
+            LocalDateTime lastUsedDate,
+            LocalDateTime expiryDate,
+            Long minQuantity
+    ) {
+        return Inventory.builder()
+                .inventoryId(inventoryId)
+                .itemName(itemName)
+                .quantity(Quantity.of(quantity))
+                .locationId(locationId)
+                .brand(brand)
+                .purchaseLocation(purchaseLocation)
+                .lastPurchase(lastPurchase)
+                .lastUsedDate(lastUsedDate)
+                .expiryDate(expiryDate)
+                .minQuantity(minQuantity)
+                .build();
+    }
+
     private static Inventory create(
             String itemName,
             long quantity,
@@ -61,114 +101,15 @@ public class InventoryFactory {
             LocalDate expiryDate,
             Long minQuantity
     ) {
-        Inventory inventory = withoutId(
-                itemName,
-                quantity,
-                locationId,
-                brand,
-                purchaseLocation,
-                lastPurchase,
-                Inventory.newExpiryDate(expiryDate)
-        ).build();
-        inventory.changeMinQuantity(minQuantity);
-        return inventory;
-    }
-
-
-    private static InventoryBuilder defaultBuilder(
-            InventoryId inventoryId,
-            String itemName,
-            Quantity quantity,
-            me.mason.management.domain.model.Location.LocationId locationId,
-            String brand,
-            String purchaseLocation,
-            LocalDateTime lastPurchase,
-            LocalDateTime lastUsedDate,
-            LocalDateTime expiryDate
-
-    ) {
-        InventoryBuilder builder = Inventory.builder()
+        return Inventory.builder()
                 .itemName(itemName)
-                .quantity(quantity)
-                .locationId(locationId)
+                .quantity(Quantity.of(quantity))
+                .locationId(new LocationId(locationId))
                 .brand(brand)
                 .purchaseLocation(purchaseLocation)
-                .lastUsedDate(lastUsedDate)
                 .lastPurchase(lastPurchase)
-                .expiryDate(expiryDate);
-        if (Objects.nonNull(inventoryId)) {
-            builder.inventoryId(inventoryId);
-        }
-        return builder;
-    }
-
-    /**
-     * {@link InventoryId }가 존재하는 경우 사용하는 Builder, 주로 저장소에서 객체를 로드할 때 호출
-     *
-     * @param inventoryId      저장된 InventoryId
-     * @param itemName         인벤토리 이름
-     * @param quantity         수량
-     * @param locationId       위치 ID
-     * @param brandName        브랜드 이름
-     * @param purchaseLocation 구매 위치
-     * @param lastPurchase     마지막 구매 일시
-     * @return 새로운 Inventory 객체
-     */
-    public static Inventory withId(
-            InventoryId inventoryId,
-            String itemName,
-            long quantity,
-            me.mason.management.domain.model.Location.LocationId locationId,
-            String brandName,
-            String purchaseLocation,
-            LocalDateTime lastPurchase,
-            LocalDateTime lastUsedDate,
-            LocalDateTime expiryDate
-    ) {
-        return defaultBuilder(
-                inventoryId,
-                itemName,
-                Quantity.of(quantity),
-                locationId,
-                brandName,
-                purchaseLocation,
-                lastPurchase,
-                lastUsedDate,
-                expiryDate)
+                .expiryDate(Inventory.newExpiryDate(expiryDate))
+                .minQuantity(minQuantity)
                 .build();
-    }
-
-    /**
-     * {@link InventoryId }가 존재하지 않는 경우 사용하는 Builder, 주로 새로운 객체를 생성할 때 호출
-     *
-     * @param itemName         인벤토리 이름
-     * @param quantity         수량
-     * @param locationId       위치 ID
-     * @param brandName        브랜드 이름
-     * @param purchaseLocation 구매 위치
-     * @param lastPurchase     마지막 구매 일시
-     * @return 새로운 Inventory 객체
-     * @throws IllegalArgumentException quantity가 음수일 경우 발생
-     */
-    static InventoryBuilder withoutId(
-            String itemName,
-            long quantity,
-            long locationId,
-            String brandName,
-            String purchaseLocation,
-            LocalDateTime lastPurchase,
-            LocalDateTime expiryDate
-    ) {
-        return defaultBuilder(
-                null,
-                itemName,
-                Quantity.of(quantity),
-                new me.mason.management.domain.model.Location.LocationId(locationId),
-                brandName,
-                purchaseLocation,
-                lastPurchase,
-                null,
-                expiryDate
-        );
     }
 }
