@@ -5,7 +5,7 @@ import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.application.ports.in.UseInventoryInput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,11 +16,11 @@ import javax.transaction.Transactional;
 @Service
 public class UseInventory implements UseInventoryInput {
 
-    private final ModifyInventoryStateOutput inventoryPersistentRepository;
+    private final InventoryOutput inventoryPersistentRepository;
 
 
     @Autowired
-    public UseInventory(ModifyInventoryStateOutput inventoryPersistentRepository) {
+    public UseInventory(InventoryOutput inventoryPersistentRepository) {
         this.inventoryPersistentRepository = inventoryPersistentRepository;
     }
 
@@ -41,7 +41,7 @@ public class UseInventory implements UseInventoryInput {
         inventory.use(quantity);
         log.info("InventoryId {} is used, quantity : {}", inventoryId, quantity);
 
-        inventoryPersistentRepository.modifyInventory(inventory);
+        inventoryPersistentRepository.save(inventory);
 
         return inventory.getQuantity().value();
     }

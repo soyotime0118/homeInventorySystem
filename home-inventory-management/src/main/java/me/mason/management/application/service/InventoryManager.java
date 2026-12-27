@@ -5,7 +5,7 @@ import me.mason.management.application.ports.in.ManageInventoryInput;
 import me.mason.management.application.ports.in.dto.RegisterInventoryCommand;
 import me.mason.management.application.ports.in.dto.UpdateInventoryCommand;
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.exception.LocationDoesNotExistException;
 import me.mason.management.domain.exception.NotFindStockException;
 import me.mason.management.domain.model.InventoryFactory;
@@ -20,12 +20,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 public class InventoryManager implements ManageInventoryInput {
 
-    private final ModifyInventoryStateOutput inventoryPersistentRepository;
+    private final InventoryOutput inventoryPersistentRepository;
 
     private final LocationOutput locationOutput;
 
     @Autowired
-    public InventoryManager(ModifyInventoryStateOutput inventoryPersistentRepository, LocationOutput locationOutput) {
+    public InventoryManager(InventoryOutput inventoryPersistentRepository, LocationOutput locationOutput) {
         this.inventoryPersistentRepository = inventoryPersistentRepository;
         this.locationOutput = locationOutput;
     }
@@ -54,7 +54,7 @@ public class InventoryManager implements ManageInventoryInput {
             throw new LocationDoesNotExistException();
         }
 
-        return inventoryPersistentRepository.addInventory(createdInventory);
+        return inventoryPersistentRepository.save(createdInventory);
     }
 
 
@@ -83,7 +83,7 @@ public class InventoryManager implements ManageInventoryInput {
                 command.purchaseDate() != null ? command.purchaseDate().atStartOfDay() : null,
                 command.expiryDate() != null ? command.expiryDate().atStartOfDay() : null);
         inventory.changeMinQuantity(command.minQuantity());
-        return inventoryPersistentRepository.updateInventory(inventory);
+        return inventoryPersistentRepository.save(inventory);
     }
 
     /**

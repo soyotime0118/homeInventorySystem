@@ -3,7 +3,7 @@ package me.mason.management.application;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.application.ports.in.UseInventoryInput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory.Quantity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
@@ -36,7 +36,7 @@ class UseInventoryTest {
 
     @Qualifier("fakeInventoryRepository")
     @Autowired
-    ModifyInventoryStateOutput inventoryPersistentRepository;
+    InventoryOutput inventoryPersistentRepository;
 
     @Test
     public void 동시에_100개의_요청() throws InterruptedException {

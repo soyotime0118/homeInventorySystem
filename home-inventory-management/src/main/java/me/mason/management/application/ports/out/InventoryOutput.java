@@ -7,33 +7,17 @@ import me.mason.management.domain.model.Location.LocationId;
 import java.util.List;
 import java.util.Optional;
 
-public interface ModifyInventoryStateOutput {
-
-    //재고수량변경
-
-    /**
-     * 재고 저장
-     *
-     * @param inventory 변경할 재고
-     */
-    void modifyInventory(Inventory inventory);
+public interface InventoryOutput {
 
     Optional<Inventory> loadByInventoryId(InventoryId inventoryId);
 
     /**
-     * 새로운 재고추가
+     * 재고를 저장합니다. ID 가 없으면 추가하고, 있으면 갱신합니다.
      *
-     * @return 추가한 재고
+     * @param inventory 저장할 재고
+     * @return 저장된 재고
      */
-    Inventory addInventory(Inventory inventory);
-
-    /**
-     * 재고 정보를 업데이트합니다.
-     *
-     * @param inventory 업데이트할 재고 객체
-     * @return 업데이트된 재고 객체
-     */
-    Inventory updateInventory(Inventory inventory);
+    Inventory save(Inventory inventory);
 
     /**
      * 주어진 인벤토리 ID를 사용하여 해당 인벤토리를 삭제합니다.
@@ -54,8 +38,6 @@ public interface ModifyInventoryStateOutput {
     List<Inventory> loadByContainingInventoryName(String inventoryName);
 
     List<Inventory> loadByLocationId(LocationId locationId);
-
-    Optional<Inventory> updateInventoryLocation(InventoryId inventoryId, LocationId locationId);
 
     List<Inventory> findAll();
 }

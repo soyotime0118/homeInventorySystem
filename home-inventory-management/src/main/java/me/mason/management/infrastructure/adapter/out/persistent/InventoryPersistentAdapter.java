@@ -1,6 +1,6 @@
 package me.mason.management.infrastructure.adapter.out.persistent;
 
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Location.LocationId;
@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
-public class InventoryPersistentAdapter implements ModifyInventoryStateOutput {
+public class InventoryPersistentAdapter implements InventoryOutput {
 
     private final InventoryJpaRepository inventoryJpaRepository;
     private final InventoryMapper inventoryMapper;
@@ -30,26 +30,13 @@ public class InventoryPersistentAdapter implements ModifyInventoryStateOutput {
     }
 
     @Override
-    public void modifyInventory(Inventory inventory) {
-        InventoryEntity inventoryEntity = inventoryMapper.mapToJpaEntity(inventory);
-        inventoryJpaRepository.save(inventoryEntity);
-    }
-
-    @Override
     public Optional<Inventory> loadByInventoryId(InventoryId inventoryId) {
         return inventoryJpaRepository.findById(inventoryId.getValue())
                 .map(inventoryMapper::mapToDomain);
     }
 
     @Override
-    public Inventory addInventory(Inventory createdInventory) {
-        InventoryEntity entity = inventoryMapper.mapToJpaEntity(createdInventory);
-        InventoryEntity savedEntity = inventoryJpaRepository.save(entity);
-        return inventoryMapper.mapToDomain(savedEntity);
-    }
-
-    @Override
-    public Inventory updateInventory(Inventory inventory) {
+    public Inventory save(Inventory inventory) {
         InventoryEntity inventoryEntity = inventoryMapper.mapToJpaEntity(inventory);
         return inventoryMapper.mapToDomain(inventoryJpaRepository.save(inventoryEntity));
     }
@@ -87,14 +74,6 @@ public class InventoryPersistentAdapter implements ModifyInventoryStateOutput {
         return inventoryJpaRepository.findByLocationId(locationId.value()).stream()
                 .map(inventoryMapper::mapToDomain)
                 .collect(Collectors.toList());
-    }
-
-    @Override
-    public Optional<Inventory> updateInventoryLocation(InventoryId inventoryId, LocationId locationId) {
-        return inventoryJpaRepository.findById(inventoryId.getValue()).map(entity -> {
-            entity.setLocationId(locationId.value());
-            return inventoryMapper.mapToDomain(inventoryJpaRepository.save(entity));
-        });
     }
 
     @Override

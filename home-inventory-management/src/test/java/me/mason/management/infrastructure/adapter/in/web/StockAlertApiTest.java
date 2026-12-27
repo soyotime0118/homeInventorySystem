@@ -3,7 +3,7 @@ package me.mason.management.infrastructure.adapter.in.web;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import me.mason.management.application.ports.out.LocationOutput;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Location.LocationId;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,7 +40,7 @@ class StockAlertApiTest {
     LocationOutput locations;
 
     @Autowired
-    ModifyInventoryStateOutput inventories;
+    InventoryOutput inventories;
 
     long locationId;
 
@@ -69,7 +69,7 @@ class StockAlertApiTest {
         register("다음달", 1, expiry(30));
         register("기한없음", 1, "");
         register("다씀", 0, expiry(1));
-        inventories.addInventory(Inventory.builder()
+        inventories.save(Inventory.builder()
                 .itemName("지남")
                 .quantity(Inventory.Quantity.of(1))
                 .locationId(new LocationId(locationId))

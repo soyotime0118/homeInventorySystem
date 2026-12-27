@@ -1,7 +1,7 @@
 package me.mason.management;
 
 import me.mason.fake.FakeInventoryRepository;
-import me.mason.management.application.ports.out.ModifyInventoryStateOutput;
+import me.mason.management.application.ports.out.InventoryOutput;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 
@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 public class MyTestConfiguration {
 
     @Bean
-    public ModifyInventoryStateOutput fakeInventoryRepository() {
+    public InventoryOutput fakeInventoryRepository() {
         return new FakeInventoryRepository();
     }
 }
