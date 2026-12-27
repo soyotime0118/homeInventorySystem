@@ -1,5 +1,6 @@
 package me.mason.management.infrastructure.adapter.in.web;
 
+import me.mason.management.domain.exception.DuplicateLocationNameException;
 import me.mason.management.domain.exception.InvalidExpiryDateException;
 import me.mason.management.domain.exception.ExpiredStockException;
 import me.mason.management.domain.exception.InvalidQuantityException;
@@ -22,6 +23,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotFindStockException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse notFound(RuntimeException e) {
+        return new ErrorResponse(e.getMessage());
+    }
+
+    @ExceptionHandler(DuplicateLocationNameException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse conflict(RuntimeException e) {
         return new ErrorResponse(e.getMessage());
     }
 
