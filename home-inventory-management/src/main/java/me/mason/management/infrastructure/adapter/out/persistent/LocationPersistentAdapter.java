@@ -1,11 +1,13 @@
 package me.mason.management.infrastructure.adapter.out.persistent;
 
 import me.mason.management.application.ports.out.LocationOutput;
+import me.mason.management.domain.exception.DuplicateLocationNameException;
 import me.mason.management.domain.model.Location;
 import me.mason.management.domain.model.Location.LocationId;
 import me.mason.management.infrastructure.adapter.out.persistent.entity.LocationEntity;
 import me.mason.management.infrastructure.adapter.out.persistent.repository.LocationJpaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,8 +28,11 @@ public class LocationPersistentAdapter implements LocationOutput {
         LocationEntity entity = new LocationEntity();
         entity.setLocationName(locationName);
 
-        LocationEntity saved = locationJpaRepository.save(entity);
-        return toDomain(saved);
+        try {
+            return toDomain(locationJpaRepository.save(entity));
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateLocationNameException(locationName);
+        }
     }
 
     @Override
