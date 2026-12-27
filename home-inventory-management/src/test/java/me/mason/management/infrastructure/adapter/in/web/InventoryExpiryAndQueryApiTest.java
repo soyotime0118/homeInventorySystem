@@ -128,6 +128,17 @@ class InventoryExpiryAndQueryApiTest {
     }
 
     @Test
+    @DisplayName("수정은 이미 지난 유통기한도 입력할 수 있다")
+    void updateAllowsPastExpiryDate() throws Exception {
+        long id = register("").get("inventoryId").asLong();
+
+        JsonNode actual = call(put("/inventory/update"),
+                "{\"inventoryId\":" + id + ",\"expiryDate\":\"" + YESTERDAY + "\"}", 200);
+
+        assertThat(actual.get("expiryDate").asText()).isEqualTo(YESTERDAY);
+    }
+
+    @Test
     @DisplayName("단건과 전체를 조회할 수 있다")
     void findOneAndAll() throws Exception {
         long id = register("").get("inventoryId").asLong();

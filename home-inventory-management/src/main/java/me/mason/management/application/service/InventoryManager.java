@@ -75,6 +75,7 @@ public class InventoryManager implements ManageInventoryInput {
         if (locationId != null && !locationOutput.existsById(locationId)) {
             throw new LocationDoesNotExistException();
         }
+        // 수정은 잘못 입력한 값을 바로잡는 일이므로, 등록·구입과 달리 지난 유통기한도 받는다
         inventory.changeDetail(
                 command.hasItemName() ? command.itemName() : null,
                 command.hasBrand() ? command.brand() : null,
