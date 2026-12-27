@@ -5,11 +5,9 @@ import me.mason.management.application.ports.out.LocationOutput;
 import me.mason.management.domain.exception.DuplicateLocationNameException;
 import me.mason.management.domain.model.Location;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.PersistenceException;
 import java.util.List;
 
 @Service
@@ -30,11 +28,7 @@ public class LocationManager implements ManageLocationInput {
         if (existLocationName) {
             throw new DuplicateLocationNameException(name);
         }
-        try {
-            return locationOutput.registerLocation(name);
-        } catch (DataIntegrityViolationException | PersistenceException e) {
-            throw new DuplicateLocationNameException(name);
-        }
+        return locationOutput.registerLocation(name);
     }
 
     @Override
