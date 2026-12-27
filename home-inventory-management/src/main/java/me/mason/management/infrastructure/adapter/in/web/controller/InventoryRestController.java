@@ -11,7 +11,7 @@ import me.mason.management.application.ports.in.UseInventoryInput;
 import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.application.ports.in.dto.RegisterInventoryCommand;
 import me.mason.management.application.ports.in.dto.UpdateInventoryCommand;
-import me.mason.management.application.service.InventoryManager;
+import me.mason.management.application.ports.in.ManageInventoryInput;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Inventory.Quantity;
@@ -39,18 +39,18 @@ public class InventoryRestController {
 
     private final UpdateInventoryLocationInput updateInventoryLocationInput;
 
-    private final InventoryManager inventoryManager;
+    private final ManageInventoryInput manageInventoryInput;
 
     @Autowired
     public InventoryRestController(
             UseInventoryInput useInventoryInput,
             PurchaseInventoryInput purchaseInventoryInput,
             UpdateInventoryLocationInput updateInventoryLocationInput,
-            InventoryManager inventoryManager) {
+            ManageInventoryInput manageInventoryInput) {
         this.useInventoryInput = useInventoryInput;
         this.purchaseInventoryInput = purchaseInventoryInput;
         this.updateInventoryLocationInput = updateInventoryLocationInput;
-        this.inventoryManager = inventoryManager;
+        this.manageInventoryInput = manageInventoryInput;
     }
 
 
@@ -106,12 +106,12 @@ public class InventoryRestController {
     )
     @PostMapping("/register")
     public InventoryResponse registerInventory(@Parameter @RequestBody RegisterInventoryCommand command) {
-        return InventoryResponse.from(inventoryManager.registerInventory(command));
+        return InventoryResponse.from(manageInventoryInput.registerInventory(command));
     }
 
     @PutMapping("/update")
     public InventoryResponse updateInventory(@Parameter @RequestBody UpdateInventoryCommand command) {
-        return InventoryResponse.from(inventoryManager.updateInventory(command));
+        return InventoryResponse.from(manageInventoryInput.updateInventory(command));
     }
 
     @Operation(summary = "재고 보관 위치 변경")
@@ -124,7 +124,7 @@ public class InventoryRestController {
 
     @DeleteMapping("/{inventoryId}")
     public ResponseEntity<String> deleteInventory(@PathVariable Long inventoryId) {
-        inventoryManager.deleteInventory(InventoryId.of(inventoryId));
+        manageInventoryInput.deleteInventory(InventoryId.of(inventoryId));
         return ResponseEntity.ok().build();
     }
 }
