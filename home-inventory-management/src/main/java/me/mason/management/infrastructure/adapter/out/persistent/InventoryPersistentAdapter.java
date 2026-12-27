@@ -10,7 +10,6 @@ import me.mason.management.infrastructure.adapter.out.persistent.repository.Inve
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -53,18 +52,6 @@ public class InventoryPersistentAdapter implements InventoryOutput {
 
     public List<Inventory> loadByContainingInventoryName(String inventoryName) {
         return inventoryJpaRepository.findByItemNameContaining(inventoryName).stream()
-                .map(inventoryMapper::mapToDomain)
-                .collect(Collectors.toList());
-    }
-
-    public List<Inventory> loadByExpiryDateBefore(LocalDate expiryDate) {
-        return inventoryJpaRepository.findByExpiryDateBefore(expiryDate).stream()
-                .map(inventoryMapper::mapToDomain)
-                .collect(Collectors.toList());
-    }
-
-    public List<Inventory> loadByExpiryDateBefore(int quantity) {
-        return inventoryJpaRepository.findByQuantityLessThanEqual(quantity).stream()
                 .map(inventoryMapper::mapToDomain)
                 .collect(Collectors.toList());
     }

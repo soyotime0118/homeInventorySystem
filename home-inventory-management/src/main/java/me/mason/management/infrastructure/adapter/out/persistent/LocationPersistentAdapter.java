@@ -11,7 +11,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class LocationPersistentAdapter implements LocationOutput {
@@ -40,13 +39,6 @@ public class LocationPersistentAdapter implements LocationOutput {
         return locationJpaRepository.findAll().stream()
                 .map(LocationPersistentAdapter::toDomain)
                 .toList();
-    }
-
-    @Override
-    public Optional<Location> getOrCreateByName(String locationName) {
-        return locationJpaRepository.findByLocationName(locationName)
-                .map(LocationPersistentAdapter::toDomain)
-                .or(() -> Optional.of(registerLocation(locationName)));
     }
 
     @Override
