@@ -48,7 +48,7 @@ class InventoryPurchaserUnitTest {
     @Test
     void purchaseExistInventory() {
         Map<InventoryId, Inventory> inventoryMap = new HashMap<>();
-        inventoryMap.put(InventoryId.of(1L), InventoryFactory.withId(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null));
+        inventoryMap.put(InventoryId.of(1L), InventoryFactory.restore(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null, null));
         FakeInventoryRepository fakeInventoryRepository = new FakeInventoryRepository(inventoryMap);
         purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository, locationOutput);
 
@@ -67,7 +67,7 @@ class InventoryPurchaserUnitTest {
     @Test
     void purchaseInventoryQuantityZero_noChange() {
         Map<InventoryId, Inventory> inventoryMap = new HashMap<>();
-        inventoryMap.put(InventoryId.of(1L), InventoryFactory.withId(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null));
+        inventoryMap.put(InventoryId.of(1L), InventoryFactory.restore(InventoryId.of(1L), "test", 1, new LocationId(1L), "", "", LocalDateTime.now(), null, null, null));
         FakeInventoryRepository fakeInventoryRepository = new FakeInventoryRepository(inventoryMap);
         purchaseInventoryInput = new InventoryPurchaser(fakeInventoryRepository, locationOutput);
 
