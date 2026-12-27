@@ -1,4 +1,4 @@
-package me.mason.management.domain.service;
+package me.mason.management.application.service;
 
 import java.util.Comparator;
 import me.mason.management.domain.model.Inventory.InventoryId;

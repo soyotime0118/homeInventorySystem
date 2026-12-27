@@ -1,33 +1,31 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.RequestParam;
-import java.time.LocalDate;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import me.mason.management.application.ports.in.PurchaseInventoryInput;
-import me.mason.management.application.ports.in.SearchInventoryInput;
 import me.mason.management.application.ports.in.UpdateInventoryLocationInput;
 import me.mason.management.application.ports.in.UseInventoryInput;
+import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.application.ports.in.dto.RegisterInventoryCommand;
 import me.mason.management.application.ports.in.dto.UpdateInventoryCommand;
+import me.mason.management.application.service.InventoryManager;
 import me.mason.management.domain.model.Inventory;
 import me.mason.management.domain.model.Inventory.InventoryId;
 import me.mason.management.domain.model.Inventory.Quantity;
 import me.mason.management.domain.model.Location.LocationId;
-import me.mason.management.domain.service.InventoryManager;
-import me.mason.management.application.ports.in.dto.PurchaseNewInventoryCommand;
 import me.mason.management.infrastructure.adapter.in.web.response.InventoryResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import javax.validation.constraints.Min;
+import java.time.LocalDate;
 
 
 @Validated
