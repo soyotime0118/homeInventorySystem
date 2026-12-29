@@ -12,10 +12,9 @@ logging:
     org:
       hibernate:
         SQL: DEBUG  # 실행된 SQL 쿼리 로그
-        type:
-          descriptor:
-            sql:
-              BasicBinder: TRACE  # 쿼리에 바인딩되는 파라미터 로그
+        orm:
+          jdbc:
+            bind: TRACE  # 쿼리에 바인딩되는 파라미터 로그
 
 ---
 spring:

@@ -1,8 +1,8 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import me.mason.management.application.ports.in.ManageLocationInput;
 import me.mason.management.infrastructure.adapter.in.web.response.LocationResponse;
 import org.springframework.beans.factory.annotation.Autowired;

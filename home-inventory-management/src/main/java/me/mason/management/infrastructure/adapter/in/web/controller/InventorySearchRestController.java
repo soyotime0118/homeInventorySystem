@@ -1,6 +1,6 @@
 package me.mason.management.infrastructure.adapter.in.web.controller;
 
-import javax.validation.constraints.Min;
+import jakarta.validation.constraints.Min;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import me.mason.management.domain.model.Inventory.InventoryId;
