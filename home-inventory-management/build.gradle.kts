@@ -1,7 +1,7 @@
 plugins {
     id("java")
-    id("org.springframework.boot") version "2.7.12-SNAPSHOT"
-    id("io.spring.dependency-management") version "1.0.15.RELEASE"
+    id("org.springframework.boot") version "3.5.16"
+    id("io.spring.dependency-management") version "1.1.7"
 }
 
 group = "me.mason"
@@ -20,18 +20,17 @@ repositories {
     maven { url = uri("https://repo.spring.io/snapshot") }
 }
 
-val MYSQL_CONNECTOR_VERSION = "8.0.33"
-val H2_VERSION = "2.1.212"
-val SPRINGDOC_OPENAPI_UI_VERSION = "1.8.0"
+val H2_VERSION = "2.1.214"
+val SPRINGDOC_OPENAPI_UI_VERSION = "2.8.17"
 
 
 dependencies {
-    implementation("mysql:mysql-connector-java:$MYSQL_CONNECTOR_VERSION")
+    implementation("com.mysql:mysql-connector-j")
     implementation("com.h2database:h2:$H2_VERSION")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("org.springdoc:springdoc-openapi-ui:$SPRINGDOC_OPENAPI_UI_VERSION")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$SPRINGDOC_OPENAPI_UI_VERSION")
     implementation("org.postgresql:postgresql")
     compileOnly("org.projectlombok:lombok:latest.release")
     developmentOnly("org.springframework.boot:spring-boot-devtools")

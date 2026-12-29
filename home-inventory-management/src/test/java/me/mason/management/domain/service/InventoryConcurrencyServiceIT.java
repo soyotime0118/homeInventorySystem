@@ -34,11 +34,10 @@ class InventoryConcurrencyServiceIT {
     @DisplayName("서비스 계층: 동시에 사용/구입 실행시 최종 수량 검증")
     @Test
     void concurrent_use_and_purchase_service() throws Exception {
-        InventoryId id = InventoryId.of(1L);
         int useCalls = 50;      // -50
         int purchaseCalls = 20; // +20
 
-        repository.save(Inventory.builder().inventoryId(InventoryId.of(1L)).itemName("name").quantity(Quantity.of(100)).build());
+        InventoryId id = repository.save(Inventory.builder().itemName("name").quantity(Quantity.of(100)).build()).getInventoryId();
 
 
         int total = useCalls + purchaseCalls;

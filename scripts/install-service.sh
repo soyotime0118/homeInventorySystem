@@ -34,7 +34,7 @@ cat > "$PLIST" <<EOF
         <string>--spring.h2.console.enabled=false</string>
         <string>--spring.jpa.show-sql=false</string>
         <string>--logging.level.org.hibernate.SQL=WARN</string>
-        <string>--logging.level.org.hibernate.type.descriptor.sql.BasicBinder=WARN</string>
+        <string>--logging.level.org.hibernate.orm.jdbc.bind=WARN</string>
         <string>--spring.output.ansi.enabled=never</string>
     </array>
     <key>WorkingDirectory</key><string>$APP_DIR</string>
